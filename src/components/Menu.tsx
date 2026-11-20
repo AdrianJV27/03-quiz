@@ -11,20 +11,16 @@ interface APIResponse {
 const categoriesAPI = () => {
     return fetch('https://opentdb.com/api_category.php')
     .then( res => res.json())
-    
-
 }
 
 export function Menu() {
+
   const getQuestions = useQuestionStore((state) => state.getQuestions)
   const {isPending, isError, data: categories, error} = useQuery({
     queryKey: ['categories'],
     queryFn: categoriesAPI,
     select: (data: APIResponse) => data.trivia_categories
-    
-  })
-  console.log({categories});
-  
+  })  
 
   const amount = [
     '10',
@@ -43,28 +39,31 @@ export function Menu() {
     'hard'
   ]
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault()
+    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
 
-    const data = new FormData(e.currentTarget)
-    //Terminar esto para pasar los datos a la api
-    const category = data.get('categories') as string
-    const type = data.get('types') as string
-    const difficulty = data.get('difficulty') as string
-    const amount = data.get('amount') as string
+        const data = new FormData(e.currentTarget)
+        //Terminar esto para pasar los datos a la api
+        const category = data.get('categories') as string
+        const type = data.get('types') as string
+        const difficulty = data.get('difficulty') as string
+        const amount = data.get('amount') as string
 
-    getQuestions(category, type, difficulty, amount)
-    
-  }
+        getQuestions(category, type, difficulty, amount)
+    }
+
     if(isError) return (
-    <div><p>
-        Sorry there was an unexpected error
-    </p>
-    <p>
-        {error.message}
-    </p></div>
+        <div>
+            <p>
+                Sorry there was an unexpected error
+            </p>
+            <p>
+                {error.message}
+            </p>
+        </div>
     )
-    return <div className="flex flex-col gap-5">
+    return (
+        <div className="flex flex-col gap-5">
             {
                 isPending 
                 ? <p>Loading</p>
@@ -105,6 +104,7 @@ export function Menu() {
                                 transition-colors'>
                         Play
                     </button>
-            </form>}
-            </div> 
+            </form>
+            }
+        </div>)
 }
