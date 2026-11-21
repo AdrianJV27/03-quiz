@@ -1,12 +1,11 @@
 import { create } from "zustand";
 import type { Question } from "./types";
-import { shuffle } from "./helpers/shuffle";
 import { persist } from "zustand/middleware";
 
 interface State {
-    currentQuestion: number
+    currentQuestion: number;
     questions: Question[];
-    getQuestions: (category?: string, type?: string, difficulty?: string, amount?: string) => void;
+    getQuestions: (questions: Question[]) => void;
     changeCurrentQuestion: (page: number) => void;
     isChangeQuestionPossible: (page: number) => boolean;
     selectAnswer: (answer: string, index: number) => void;
@@ -16,23 +15,8 @@ interface State {
 export const useQuestionStore = create<State>()(persist(((set, get) => ({
     currentQuestion: 0,
     questions: [],
-    getQuestions: (category, type = 'boolean', difficulty = 'medium', amount = '10') => {
-        fetch(`https://opentdb.com/api.php?${amount ? `amount=${amount}` : ''}&${category ? `category=${category}` : ''}&${type ? `type=${type}` : ''}&${difficulty ? `difficulty=${difficulty}` : ''}
-            `)
-        .then(res => res.json())
-        .then(data => {
-            const newQuestions = data.results.map( (item: Question) => {
-                
-                return({
-                ...item,
-                allAnswers: shuffle([
-                    ...item.incorrect_answers,
-                    item.correct_answer,
-                ])
-            })})
-
-            set(() => ({questions: newQuestions}))
-        })
+    getQuestions: (questions) => {
+            set(({questions}))
     },
     changeCurrentQuestion: (page: number) => {
         if(!get().isChangeQuestionPossible(page)) return

@@ -1,5 +1,7 @@
+import { getQuestionsAPI } from "../services/getQuestionsAPI";
 import { useQuestionStore } from "../store"
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { Loading } from "./Loading";
 
 interface Category {
     id: number;
@@ -21,6 +23,13 @@ export function Menu() {
     queryFn: categoriesAPI,
     select: (data: APIResponse) => data.trivia_categories
   })  
+  
+  const {mutate, isPending: isPendingQuestions} = useMutation({
+    mutationFn: getQuestionsAPI,
+    onSuccess: (questions) => {
+        getQuestions(questions)
+    }
+  })
 
   const amount = [
     '10',
@@ -49,7 +58,7 @@ export function Menu() {
         const difficulty = data.get('difficulty') as string
         const amount = data.get('amount') as string
 
-        getQuestions(category, type, difficulty, amount)
+        mutate({category, type, difficulty, amount})
     }
 
     if(isError) return (
@@ -63,10 +72,10 @@ export function Menu() {
         </div>
     )
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 item-center">
             {
-                isPending 
-                ? <p>Loading</p>
+                isPending || isPendingQuestions
+                ? <Loading/>
                 : <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                 <select className="border rounded-2xl p-3" name="categories" id="">
                     {
