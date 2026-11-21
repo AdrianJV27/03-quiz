@@ -16,3 +16,5 @@ la partida como me permite la api.
         y mostrar color verde rojo o gris si es correcta incorrecta o no 
         respondida respectivamente como los quiz en moodle
         
+
+generar un grafico circular al terminar mostrando el win-rate
