@@ -10,7 +10,7 @@ la partida como me permite la api.
  -✅ tipo de preguntas
  -✅ categoria
 
-    - empezar con tanstackquery y mostrar pantalla de carga
+    -✅ empezar con tanstackquery y mostrar pantalla de carga
     - persistir si el usuario lo desea, o almacenar partidas pasadas.
     - mostrar todas las preguntas a la derecha en botones con sus numeros 
         y mostrar color verde rojo o gris si es correcta incorrecta o no 
