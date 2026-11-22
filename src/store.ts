@@ -12,6 +12,10 @@ interface State {
     reset: () => void;
 }
 
+    const checkAnswer = (question: Question, answer: string) => {
+        return question.correct_answer === answer
+    }
+
 export const useQuestionStore = create<State>()(persist(((set, get) => ({
     currentQuestion: 0,
     questions: [],
@@ -27,11 +31,11 @@ export const useQuestionStore = create<State>()(persist(((set, get) => ({
         const questions = get().questions        
         return page >= 0 && page < questions.length
     },
-    selectAnswer: (answer: string, index: number) => {
-                    
+    selectAnswer: (answer: string, index: number) => {          
         set( () => {
             const newQuestions = get().questions.map( (q, i) => {
-                return i === index ? {...q, userSelect: answer} : q
+                const isCorrect = checkAnswer(q, answer)
+                return i === index ? {...q, userSelect: answer, isCorrectAnswer: isCorrect} : q
             })
             return {questions: newQuestions}
         }) 

@@ -44,7 +44,7 @@ export function Game() {
                 <div className="bg-amber-600 h-2 rounded-full w-3 transition-all" style={{width: `${(currentQuestion+1)*100/questions.length}%`}}></div>
             </div>
         </div>
-        <div className="flex  gap-3">
+        <div className="flex gap-3">
             <QuestionsList/>
             <div className="flex flex-col gap-3.5 w-3xl ">
                 <QuestionSlider>
@@ -75,7 +75,7 @@ export function Game() {
                 
             </div>
 
-            <div className="border border-white rounded-4xl p-5 max-h-2/4 flex flex-col justify-between">
+            <div className="h-96 border border-white rounded-4xl p-5 max-h-2/4 flex flex-col justify-between">
                 <div>
                     <p>Correct: {correct}</p>
                     <p>Incorrect: {incorrect}</p>
