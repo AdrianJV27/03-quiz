@@ -1,9 +1,10 @@
 import { useMemo } from "react"
 import { useQuestionStore } from "../store"
 import { QuestionSlider } from "./QuestionSlider"
-import { punctuationQuestions } from "../helpers/punctuationQuestions"
+//import { punctuationQuestions } from "../helpers/punctuationQuestions"
 import { textParser } from "../helpers/parser"
 import { QuestionsList } from "./QuestionsList"
+import { CircleGraphic } from "./circleGraphic"
 
 
 
@@ -12,14 +13,18 @@ export function Game() {
     const currentQuestion = useQuestionStore((state) => state.currentQuestion)
     const selectAnswer = useQuestionStore((state) => state.selectAnswer)
     const reset = useQuestionStore((state) => state.reset)
+    const correct = useQuestionStore((state) => state.correct)
+    const incorrect = useQuestionStore((state) => state.incorrect)
+    const unanswered = useQuestionStore((state) => state.unanswered)
 
     const question = useMemo( () => {    
         return questions[currentQuestion]
     }, [currentQuestion, questions])
 
     //Podria hacer un useMemo pero no se si es mejor dejarlo asi
-    const {correct, incorrect, unanswered} = punctuationQuestions(questions)
+   // const {correct, incorrect, unanswered} = punctuationQuestions(questions)
 
+    //cambiar esto y usar el del store
     const checkAnswer = (item: string) => {
         if(question.userSelect === item && question.userSelect === question.correct_answer
             || question.userSelect != undefined && item === question.correct_answer){
@@ -29,6 +34,7 @@ export function Game() {
             return 'red'
         }else{ return '' }
     }
+    //
 
     const handleClick = (item: string) =>  (
             () => { 
@@ -77,12 +83,10 @@ export function Game() {
 
             <div className="h-96 border border-white rounded-4xl p-5 max-h-2/4 flex flex-col justify-between">
                 <div>
-                    <p>Correct: {correct}</p>
-                    <p>Incorrect: {incorrect}</p>
-                    <p>Unanswered: {unanswered}</p>
+                    <CircleGraphic/>
                 </div>
                 <div>
-                    <button className="bg-green-500 text-black p-5 rounded-4xl" onClick={reset}>
+                    <button className="bg-green-500 hover:bg-green-600 cursor-pointer text-black p-5 rounded-4xl" onClick={reset}>
                         Reset
                     </button>
                 </div>

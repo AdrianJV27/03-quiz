@@ -1,14 +1,19 @@
 import { create } from "zustand";
 import type { Question } from "./types";
 import { persist } from "zustand/middleware";
+import { punctuationQuestions } from "./helpers/punctuationQuestions";
 
 interface State {
     currentQuestion: number;
     questions: Question[];
+    correct: number;
+    incorrect: number;
+    unanswered: number;
     getQuestions: (questions: Question[]) => void;
     changeCurrentQuestion: (page: number) => void;
     isChangeQuestionPossible: (page: number) => boolean;
     selectAnswer: (answer: string, index: number) => void;
+    setScore: () => void;
     reset: () => void;
 }
 
@@ -19,8 +24,11 @@ interface State {
 export const useQuestionStore = create<State>()(persist(((set, get) => ({
     currentQuestion: 0,
     questions: [],
+    correct: 0,
+    incorrect: 0,
+    unanswered: 0,
     getQuestions: (questions) => {
-            set(({questions}))
+            set(({questions, unanswered: questions.length}))
     },
     changeCurrentQuestion: (page: number) => {
         if(!get().isChangeQuestionPossible(page)) return
@@ -39,9 +47,23 @@ export const useQuestionStore = create<State>()(persist(((set, get) => ({
             })
             return {questions: newQuestions}
         }) 
+        get().setScore()
+
     },
     reset: () => {
-        set({currentQuestion: 0, questions: []})
+        set(
+            {
+            currentQuestion: 0,
+            questions: [],
+            correct: 0,
+            incorrect: 0,
+            unanswered: 0
+            }
+            )
+    },
+    setScore: () => {
+        const {correct, incorrect, unanswered } = punctuationQuestions(get().questions)
+        set({correct, incorrect, unanswered})
     }
 
 })),
