@@ -84,7 +84,7 @@ export function Game() {
                     <CircleGraphic/>
                 </div>
                 <div>
-                    <button className="bg-green-500/40 border-2 border-green-400 hover:bg-green-500/60 cursor-pointer text-white text-black py-1 px-5 rounded-4xl" onClick={reset}>
+                    <button className="bg-green-500/40 border-2 border-green-400 hover:bg-green-500/60 cursor-pointer text-white py-1 px-5 rounded-4xl" onClick={reset}>
                         Reset
                     </button>
                 </div>
