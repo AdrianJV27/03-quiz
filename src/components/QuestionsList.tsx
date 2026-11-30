@@ -31,11 +31,11 @@ export function QuestionsList(){
                         let bgClass
 
                         if(question.isCorrectAnswer === true){
-                            bgClass = currentQuestion === index ? 'bg-green-600/20 border-2 border-green-700' : 'bg-green-400/10'
+                            bgClass = currentQuestion === index ? 'bg-green-600/40 border-2 border-green-700' : 'bg-green-400/20'
                         } else if(question.isCorrectAnswer === false){
-                            bgClass = currentQuestion === index ? 'bg-red-600/20 border-2 border-red-700' : 'bg-red-400/10'
+                            bgClass = currentQuestion === index ? 'bg-red-600/40 border-2 border-red-700' : 'bg-red-400/30'
                         } else {
-                            bgClass = currentQuestion === index ? 'bg-fuchsia-600/20 border-2 border-fuchsia-700' : ''
+                            bgClass = currentQuestion === index ? 'bg-fuchsia-600/40 border-2 border-fuchsia-700' : ''
                         }
                                             
                         return (

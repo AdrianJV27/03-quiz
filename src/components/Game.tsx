@@ -4,7 +4,7 @@ import { QuestionSlider } from "./QuestionSlider"
 //import { punctuationQuestions } from "../helpers/punctuationQuestions"
 import { textParser } from "../helpers/parser"
 import { QuestionsList } from "./QuestionsList"
-import { CircleGraphic } from "./circleGraphic"
+import { CircleGraphic } from "./CircleGraphic"
 
 
 
@@ -13,9 +13,6 @@ export function Game() {
     const currentQuestion = useQuestionStore((state) => state.currentQuestion)
     const selectAnswer = useQuestionStore((state) => state.selectAnswer)
     const reset = useQuestionStore((state) => state.reset)
-    const correct = useQuestionStore((state) => state.correct)
-    const incorrect = useQuestionStore((state) => state.incorrect)
-    const unanswered = useQuestionStore((state) => state.unanswered)
 
     const question = useMemo( () => {    
         return questions[currentQuestion]
@@ -29,9 +26,9 @@ export function Game() {
         if(question.userSelect === item && question.userSelect === question.correct_answer
             || question.userSelect != undefined && item === question.correct_answer){
 
-                return 'green'
+                return 'bg-green-600/40 border-2 border-green-700'
         }else if(question.userSelect === item){
-            return 'red'
+            return 'bg-red-600/40 border-2 border-red-700'
         }else{ return '' }
     }
     //
@@ -44,10 +41,12 @@ export function Game() {
 
     return (
     <div>
-        <div className='questions-number w-full text-xl p-3'>
-            <p>Question {currentQuestion + 1} of {questions.length}</p>
-            <div className="w-full bg-amber-100 rounded-full h-2 mt-3">
-                <div className="bg-amber-600 h-2 rounded-full w-3 transition-all" style={{width: `${(currentQuestion+1)*100/questions.length}%`}}></div>
+        <div className='questions-number w-full text-xl p-3 flex flex-col items-center'>
+            <div>
+                <p>Question {currentQuestion + 1} of {questions.length}</p>
+            </div>
+            <div className="w-96 bg-blue-100/60 rounded-full h-2 mt-3">
+                <div className="bg-blue-600/60 h-2 rounded-full w-3 transition-all" style={{width: `${(currentQuestion+1)*100/questions.length}%`}}></div>
             </div>
         </div>
         <div className="flex gap-3">
@@ -68,8 +67,7 @@ export function Game() {
                             <li 
                             onClick={handleClick(item)} 
                             key={item} 
-                            style={{backgroundColor: checkAnswer(item)}} 
-                            className='rounded-4xl transition-colors border-2 p-4 hover:bg-sec-c cursor-pointer'>
+                            className={`${checkAnswer(item)} rounded-xl transition-colors border p-4 ${question.isCorrectAnswer ?? 'hover:hover:bg-fuchsia-800/40 cursor-pointer' }`}>
                             {textParser(item)}
                             </li>
                             )
@@ -86,13 +84,12 @@ export function Game() {
                     <CircleGraphic/>
                 </div>
                 <div>
-                    <button className="bg-green-500 hover:bg-green-600 cursor-pointer text-black p-5 rounded-4xl" onClick={reset}>
+                    <button className="bg-green-500/40 border-2 border-green-400 hover:bg-green-500/60 cursor-pointer text-white text-black py-1 px-5 rounded-4xl" onClick={reset}>
                         Reset
                     </button>
                 </div>
             </div>
         </div>
     </div>
-
-    )
+)
 }

@@ -1,10 +1,23 @@
-import type React from "react"
 import { useQuestionStore } from "../store"
+import { useEffect, type ReactNode } from "react"
 
-export function QuestionSlider({children}) {
+export function QuestionSlider({children}: {children: ReactNode}) {
         const currentQuestion = useQuestionStore((state) => state.currentQuestion)
         const changeCurrentQuestion = useQuestionStore((state) => state.changeCurrentQuestion)
         const isChangeQuestionPossible = useQuestionStore((state) => state.isChangeQuestionPossible)
+
+        useEffect(() => {
+            const slideArrowKey = (event: KeyboardEvent) => {
+                if(event.code === 'ArrowLeft'){
+                    changeCurrentQuestion( currentQuestion - 1)
+                }else if (event.code === 'ArrowRight') {
+                    changeCurrentQuestion( currentQuestion + 1)
+                }
+            }
+            document.addEventListener('keydown', slideArrowKey)
+
+            return () => document.removeEventListener('keydown', slideArrowKey)
+        }, [currentQuestion, changeCurrentQuestion])
 
     return (
         <>
